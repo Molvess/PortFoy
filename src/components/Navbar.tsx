@@ -5,9 +5,8 @@ import type { NavLink } from '../types';
 
 const navLinks: NavLink[] = [
   { label: 'Ana Sayfa', href: '#hero' },
-  { label: 'Showreel', href: '#showreel' },
-  { label: 'Projeler', href: '#projects' },
-  { label: 'İçerik', href: '#content' },
+  { label: 'Yazılım', href: '#software' },
+  { label: 'Videolar', href: '#videos' },
   { label: 'İletişim', href: '#contact' },
 ];
 

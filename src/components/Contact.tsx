@@ -8,7 +8,7 @@ const socials = [
   { icon: FaYoutube, label: 'YouTube', href: 'https://youtube.com/@Molvess', color: 'hover:text-red-500' },
   { icon: FaDiscord, label: 'Discord', href: 'https://discord.gg/TftzkvvCx2', color: 'hover:text-indigo-400' },
   { icon: FaInstagram, label: 'Instagram', href: 'https://instagram.com/molvess0x', color: 'hover:text-pink-400' },
-  { icon: HiMail, label: 'E-posta', href: 'mailto:contact@molves09@gmail.com', color: 'hover:text-neon-purple' },
+  { icon: HiMail, label: 'E-posta', href: 'mailto:molves09@gmail.com', color: 'hover:text-neon-purple' },
 ];
 
 export default function Contact() {
@@ -35,7 +35,7 @@ export default function Contact() {
 
             {/* CTA Button */}
             <motion.a
-              href="mailto:contact@molves09@gmail.com"
+              href="mailto:molves09@gmail.com"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="mt-8 inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-neon-purple to-neon-blue px-8 py-4 font-semibold text-white shadow-lg shadow-neon-purple/25 transition-shadow hover:shadow-neon-purple/40"

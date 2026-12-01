@@ -1,4 +1,4 @@
-import { Client, Databases, Account } from 'appwrite';
+import { Client, Databases, Account, Teams } from 'appwrite';
 
 // ─────────────────────────────────────────────
 // Appwrite Yapılandırması
@@ -26,6 +26,7 @@ client
 
 export const databases = new Databases(client);
 export const account = new Account(client);
+export const teams = new Teams(client);
 
 // Collection ve Database ID'leri
 export const DATABASE_ID = import.meta.env.VITE_APPWRITE_DATABASE_ID || 'YOUR_DATABASE_ID';

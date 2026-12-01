@@ -43,7 +43,7 @@ export default function Footer() {
               YouTube
             </a>
             <a
-              href="mailto:contact@molves09@gmail.com"
+              href="mailto:molves09@gmail.com"
               className="text-xs text-text-muted transition-colors hover:text-white"
             >
               İletişim

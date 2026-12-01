@@ -146,3 +146,172 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
+
+/* Admin-only interaction language. */
+@media (hover: hover) and (pointer: fine) {
+  .admin-shell button:not(:disabled),
+  .admin-shell a,
+  .admin-shell summary { cursor: pointer; }
+
+  .admin-shell article,
+  .admin-shell section,
+  .admin-shell form,
+  .admin-shell details,
+  .admin-shell [class*="bg-dark-card"] {
+    transition: border-color 180ms ease, background-color 180ms ease,
+      box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .admin-shell article:hover,
+  .admin-shell section:hover,
+  .admin-shell details:hover,
+  .admin-shell [class*="bg-dark-card"]:hover {
+    border-color: rgba(124, 58, 237, 0.32);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24), 0 0 24px rgba(124, 58, 237, 0.06);
+    transform: translateY(-2px);
+  }
+
+  .admin-shell article:hover {
+    transform: translateY(-2px);
+    background-color: rgba(31, 31, 31, 0.92);
+  }
+
+  .admin-shell button:not(:disabled):hover,
+  .admin-shell a:hover { color: #fff; }
+}
+
+.admin-shell :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid rgba(124, 58, 237, 0.9);
+  outline-offset: 3px;
+}
+
+.admin-shell button:active:not(:disabled) { transform: scale(0.98); }
+.admin-shell input[type="checkbox"] { accent-color: var(--color-neon-purple); cursor: pointer; }
+
+[aria-label="Kişi veya kanal filtresi"] button {
+  cursor: pointer;
+}
+[aria-label="Kişi veya kanal filtresi"] button:hover {
+  transform: none;
+  color: inherit;
+  box-shadow: none;
+}
+#videos button { cursor: pointer; }
+[aria-label="Kişi veya kanal filtresi"] button:focus-visible {
+  outline: 2px solid var(--color-neon-purple);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell *, .admin-shell *::before, .admin-shell *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Material 3 inspired admin surfaces. The public portfolio keeps its own theme. */
+.admin-m3 {
+  --admin-surface: #14121a;
+  --admin-container: #211e29;
+  --admin-container-high: #2b2734;
+  --admin-outline: #494551;
+  --admin-primary: #d0bcff;
+  min-height: 100vh;
+  background: var(--admin-surface);
+  color: #f3eff7;
+}
+
+.admin-m3 .admin-sidebar {
+  background: var(--admin-container);
+  border-color: var(--admin-outline);
+  box-shadow: 10px 0 30px #00000018;
+}
+
+.admin-m3 .admin-sidebar h1,
+.admin-m3 .admin-main h2 { font-family: var(--font-sans); letter-spacing: -.035em; }
+.admin-m3 .admin-sidebar h1 { font-size: 1.35rem; }
+.admin-m3 .admin-sidebar p,
+.admin-m3 .admin-main > div > div:first-child p { color: var(--admin-primary); }
+.admin-m3 .admin-nav-item { min-height: 52px; border-radius: 999px; font-weight: 550; }
+.admin-m3 .admin-nav-item svg { width: 22px; height: 22px; flex: none; }
+.admin-m3 .admin-nav-item[class*="bg-neon-purple"] {
+  background: #4f405e;
+  color: #f3e8ff;
+}
+.admin-m3 .admin-nav-item:not([class*="bg-neon-purple"]):hover { background: #35303f; }
+
+.admin-m3 .admin-topbar {
+  background: #211e29f5;
+  border-color: var(--admin-outline);
+  box-shadow: 0 4px 18px #00000018;
+}
+.admin-m3 .admin-topbar strong { font-size: 1.05rem; letter-spacing: -.02em; }
+.admin-m3 .admin-topbar button { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; }
+
+.admin-m3 .admin-main { padding-bottom: 7rem; }
+.admin-m3 .admin-main :is(article, section, form, details, [class*="bg-dark-card"]) {
+  border-radius: 24px;
+  border-color: var(--admin-outline);
+}
+.admin-m3 .admin-main [class*="bg-dark-card"] { background-color: var(--admin-container); }
+.admin-m3 .admin-main section:not([class*="bg-"]) { padding: 1rem; background: var(--admin-container); }
+.admin-m3 .admin-main :is(input:not([type="checkbox"]), textarea, select) {
+  min-height: 48px;
+  border-radius: 12px;
+  border-color: #625d6a;
+  background: #302c38;
+  color: #f3eff7;
+}
+.admin-m3 .admin-main :is(input, textarea, select):focus {
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 2px #d0bcff35;
+}
+.admin-m3 .admin-main button[class*="bg-neon-purple"] {
+  border-radius: 999px;
+  background: var(--admin-primary);
+  color: #312044;
+  font-weight: 650;
+}
+.admin-m3 .admin-main button[class*="bg-neon-purple"]:hover { background: #e0d1ff; color: #312044; }
+.admin-m3 .admin-main button[class*="bg-white"] { border-radius: 999px; background: var(--admin-container-high); }
+.admin-m3 .admin-main article:hover { background: #35303f; }
+
+.admin-bottom-nav { display: none; }
+@media (max-width: 1023px) {
+  .admin-m3 .admin-sidebar { box-shadow: 12px 0 35px #0008; }
+  .admin-bottom-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 8px max(8px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    background: #292530;
+    border-top: 1px solid var(--admin-outline);
+    box-shadow: 0 -8px 28px #0003;
+  }
+  .admin-bottom-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    min-height: 62px;
+    color: #c9c3d0;
+    font-size: 11px;
+    font-weight: 550;
+  }
+  .admin-bottom-icon {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 32px;
+    border-radius: 999px;
+    font-size: 20px;
+    transition: background 180ms ease;
+  }
+  .admin-bottom-item.is-active { color: #e6d8ff; }
+  .admin-bottom-item.is-active .admin-bottom-icon { background: #4f405e; }
+}

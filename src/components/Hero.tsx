@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
 const codeLines = [
@@ -18,6 +18,11 @@ export default function Hero() {
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [typedLines, setTypedLines] = useState(0);
+  const [projectChooser, setProjectChooser] = useState(false);
+  const scrollToSection = (selector: '#software' | '#videos') => {
+    setProjectChooser(false);
+    document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   // Typewriter effect for roles
   useEffect(() => {
@@ -139,32 +144,27 @@ export default function Hero() {
               geliştirmenin mühendisliğiyle birleştiriyorum.
             </p>
 
-            <div className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
-              <motion.a
-                href="#showreel"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.querySelector('#showreel')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="group relative rounded-xl bg-gradient-to-r from-neon-purple to-neon-blue px-8 py-3.5 font-semibold text-white shadow-lg shadow-neon-purple/25 transition-shadow hover:shadow-neon-purple/40"
+            <div className="relative mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
+              <motion.button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="cursor-not-allowed rounded-xl bg-gradient-to-r from-neon-purple/50 to-neon-blue/50 px-8 py-3.5 font-semibold text-white/65 shadow-lg shadow-neon-purple/10"
               >
                 Showreel'i İzle
-                <div className="absolute inset-0 rounded-xl bg-white/10 opacity-0 transition-opacity group-hover:opacity-100" />
-              </motion.a>
-              <motion.a
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+              </motion.button>
+              <motion.button
+                type="button"
+                onClick={() => setProjectChooser((open) => !open)}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="rounded-xl border border-white/10 bg-white/5 px-8 py-3.5 font-semibold text-white transition-all hover:border-white/20 hover:bg-white/10"
               >
                 Projeleri Gör
-              </motion.a>
+              </motion.button>
+              <AnimatePresence>
+                {projectChooser && <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="absolute top-full z-20 mt-3 flex w-full max-w-sm gap-2 rounded-xl border border-white/10 bg-dark-card/95 p-2 shadow-xl backdrop-blur sm:w-auto"><button type="button" onClick={() => scrollToSection('#software')} className="cursor-pointer rounded-lg px-4 py-2 text-sm text-text-secondary transition-colors hover:bg-neon-blue/15 hover:text-white">Yazılım</button><button type="button" onClick={() => scrollToSection('#videos')} className="cursor-pointer rounded-lg px-4 py-2 text-sm text-text-secondary transition-colors hover:bg-neon-purple/15 hover:text-white">Video</button></motion.div>}
+              </AnimatePresence>
             </div>
           </motion.div>
 

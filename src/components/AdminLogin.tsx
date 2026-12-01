@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { account } from '../lib/appwrite';
+import { supabase } from '../lib/supabase';
 import { HiLockClosed, HiMail } from 'react-icons/hi';
 
 interface Props {
@@ -13,6 +13,23 @@ export default function AdminLogin({ onLogin }: Props) {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [resetting, setResetting] = useState(false);
+
+  const resetPassword = async () => {
+    if (!email.trim()) { setError('Önce e-posta adresini yaz.'); return; }
+    setError('');
+    setResetting(true);
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: 'https://molvess.me/admin' });
+      if (resetError) throw resetError;
+      setNotice('Şifre bağlantısı e-postana gönderildi. Gelen kutunu kontrol et.');
+    } catch (err: unknown) {
+      setError((err as Error)?.message || 'Şifre bağlantısı gönderilemedi.');
+    } finally {
+      setResetting(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -20,7 +37,8 @@ export default function AdminLogin({ onLogin }: Props) {
     setError('');
 
     try {
-      await account.createEmailPasswordSession(email, password);
+      const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+      if (signInError) throw signInError;
       onLogin();
     } catch (err: unknown) {
       setError((err as Error)?.message || 'Giriş başarısız. Lütfen bilgilerinizi kontrol edin.');
@@ -56,6 +74,7 @@ export default function AdminLogin({ onLogin }: Props) {
               {error}
             </div>
           )}
+          {notice && <p role="status" className="mb-4 rounded-xl bg-neon-purple/10 px-4 py-3 text-sm text-neon-purple">{notice}</p>}
 
           <div className="space-y-4">
             <div>
@@ -123,6 +142,7 @@ export default function AdminLogin({ onLogin }: Props) {
             )}
           </button>
         </form>
+        <button type="button" onClick={() => void resetPassword()} disabled={resetting} className="mt-4 w-full text-center text-sm text-neon-purple hover:text-white disabled:opacity-50">{resetting ? 'Gönderiliyor…' : 'Şifre oluştur / Şifremi unuttum'}</button>
 
         <p className="mt-6 text-center text-xs text-text-muted">
           <a href="/" className="text-neon-purple transition-colors hover:text-neon-purple/80">
