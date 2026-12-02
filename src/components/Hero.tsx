@@ -55,7 +55,7 @@ export default function Hero() {
     }
   }, [typedLines]);
 
-  const particles = Array.from({ length: 30 }, (_, i) => ({
+  const particles = Array.from({ length: 12 }, (_, i) => ({
     id: i, x: (i * 37) % 100, y: (i * 53) % 100, size: (i % 3) + 1,
     duration: (i % 6) + 4, delay: i % 4,
   }));
@@ -63,7 +63,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden bg-dark"
+      className="relative flex min-h-screen items-center overflow-hidden bg-dark pt-24 pb-16 sm:pt-0 sm:pb-0"
     >
       {/* Background Effects */}
       <div className="pointer-events-none absolute inset-0">
@@ -101,7 +101,7 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left Side — Creative / Video Editor */}
           <motion.div
             initial={false}
@@ -113,7 +113,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="mb-6 inline-flex items-center gap-2 rounded-full border border-neon-purple/20 bg-neon-purple/10 px-4 py-1.5"
+              className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-neon-purple/20 bg-neon-purple/10 px-4 py-1.5 lg:mx-0"
             >
               <span className="h-2 w-2 animate-pulse rounded-full bg-neon-purple" />
               <span className="text-xs font-medium tracking-wider text-neon-purple uppercase">
@@ -123,7 +123,7 @@ export default function Hero() {
 
             <h1 className="font-heading text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
               <span className="text-white">Ben </span>
-              <span className="text-gradient-purple">Molvess</span>
+              <span className="inline-block text-gradient-purple">Molvess</span>
               <br />
               <span className="text-text-secondary text-2xl font-light sm:text-3xl lg:text-4xl">
                 aka{' '}
