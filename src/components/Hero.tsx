@@ -175,7 +175,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
             className="flex justify-center lg:justify-end"
           >
-            <div className="w-full max-w-lg">
+            <div className="w-full min-w-0 max-w-lg">
               {/* Terminal Window */}
               <div className="overflow-hidden rounded-2xl border border-white/10 bg-dark-secondary shadow-2xl shadow-black/50">
                 {/* Title bar */}
@@ -183,13 +183,13 @@ export default function Hero() {
                   <div className="h-3 w-3 rounded-full bg-red-500/80" />
                   <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
                   <div className="h-3 w-3 rounded-full bg-green-500/80" />
-                  <span className="ml-3 font-mono text-xs text-text-muted">
+                  <span className="ml-2 truncate font-mono text-[10px] text-text-muted sm:ml-3 sm:text-xs">
                     molvess@dev ~ /portfolio
                   </span>
                 </div>
 
                 {/* Terminal Content */}
-                <div className="min-h-[270px] p-5 font-mono text-sm leading-relaxed">
+                <div className="min-h-[250px] overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:min-h-[270px] sm:p-5 sm:text-sm">
                   <div className="mb-3 text-text-muted">
                     <span className="text-neon-blue">molvess</span>
                     <span className="text-text-muted">@</span>
@@ -314,7 +314,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="absolute bottom-20 left-1/2 -translate-x-1/2 sm:bottom-8"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}
