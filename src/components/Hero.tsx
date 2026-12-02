@@ -63,7 +63,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden bg-dark pt-24 pb-16 sm:pt-0 sm:pb-0"
+      className="relative flex min-h-screen items-center overflow-hidden bg-dark pt-24 pb-28 sm:pt-0 sm:pb-0"
     >
       {/* Background Effects */}
       <div className="pointer-events-none absolute inset-0">
