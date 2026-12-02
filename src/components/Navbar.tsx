@@ -51,7 +51,7 @@ export default function Navbar() {
             whileTap={{ scale: 0.95 }}
           >
             <div className="flex h-9 w-9 items-center justify-center overflow-hidden">
-              <img src="/MlogoSiyah.png" alt="Molvess" className="h-9 w-9 object-contain" />
+              <img src="/logo-128.png" alt="Molvess" className="h-9 w-9 object-contain" />
             </div>
             <span className="font-heading text-xl font-bold tracking-tight text-white">
               Molvess

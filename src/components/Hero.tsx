@@ -104,7 +104,7 @@ export default function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left Side — Creative / Video Editor */}
           <motion.div
-            initial={{ opacity: 0, x: -60 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className="text-center lg:text-left"
@@ -131,7 +131,7 @@ export default function Hero() {
               </span>
             </h1>
 
-            <div className="mt-6 h-10">
+            <div className="mt-6 h-14 sm:h-10">
               <span className="font-mono text-lg text-neon-blue sm:text-xl">
                 {'> '}
                 {displayedText}
@@ -170,7 +170,7 @@ export default function Hero() {
 
           {/* Right Side — Terminal / Developer */}
           <motion.div
-            initial={{ opacity: 0, x: 60 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
             className="flex justify-center lg:justify-end"
@@ -189,7 +189,7 @@ export default function Hero() {
                 </div>
 
                 {/* Terminal Content */}
-                <div className="p-5 font-mono text-sm leading-relaxed">
+                <div className="min-h-[270px] p-5 font-mono text-sm leading-relaxed">
                   <div className="mb-3 text-text-muted">
                     <span className="text-neon-blue">molvess</span>
                     <span className="text-text-muted">@</span>

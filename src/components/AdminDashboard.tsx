@@ -408,7 +408,7 @@ export default function AdminDashboard() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center overflow-hidden">
-              <img src="/MlogoSiyah.png" alt="Molvess" className="h-9 w-9 object-contain" />
+              <img src="/logo-128.png" alt="Molvess" className="h-9 w-9 object-contain" />
             </div>
             <div>
               <h1 className="font-heading text-lg font-bold text-white">Admin Dashboard</h1>

@@ -11,7 +11,7 @@
   --color-neon-pink: #ec4899;
   --color-text-primary: #f5f5f5;
   --color-text-secondary: #a3a3a3;
-  --color-text-muted: #6b7280;
+  --color-text-muted: #9ca3af;
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-heading: "Montserrat", "Inter", sans-serif;
@@ -366,3 +366,6 @@
   .admin-bottom-item.is-active { color: #e6d8ff; }
   .admin-bottom-item.is-active .admin-bottom-icon { background: #4f405e; }
 }
+
+#hero .text-neon-purple { color: #b794f6; }
+@media (prefers-reduced-motion: reduce) { #hero * { animation: none !important; } }

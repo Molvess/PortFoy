@@ -10,7 +10,7 @@ export default function Footer() {
           {/* Left — Branding */}
           <div className="flex items-center gap-2">
             <div className="flex h-7 w-7 items-center justify-center overflow-hidden">
-              <img src="/MlogoSiyah.png" alt="Molvess" className="h-7 w-7 object-contain" />
+              <img src="/logo-128.png" alt="Molvess" className="h-7 w-7 object-contain" />
             </div>
             <span className="font-heading text-sm font-semibold text-white">
               Molvess
