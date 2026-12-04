@@ -1,80 +1,39 @@
 # Molvess Portfolio
 
-Yönetilebilir React + TypeScript + Appwrite portfolyo uygulaması. Kurulum, migration, ilk admin, GitHub/YouTube, MEGA, production ve yedekleme rehberi: [docs/appwrite-setup.md](docs/appwrite-setup.md).
+React, TypeScript, Vite ve Supabase ile hazırlanan portfolyo. Ziyaretçi sayfası `molvess.me`, yönetim paneli `molvess.me/admin` adresindedir.
 
-Yerelde: `npm ci && cp .env.example .env && npm run dev`
+## Yerelde çalıştırma
 
+Node.js kurulu olmalı. Depoyu açıp proje klasöründe:
 
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+npm ci
+Copy-Item .env.example .env.local
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`.env.local` dosyasına Supabase projesinin URL'sini ve **publishable** anahtarını yaz. Bu dosya Git'e eklenmez. Değişken adları `.env.example` içinde bulunur. Servis rolü anahtarını istemci tarafına koyma.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Değişiklikleri GitHub'a gönderme
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Proje klasöründe değişen dosyaları gözden geçirip sadece göndermek istediklerini ekle:
+
+```powershell
+git status
+git add README.md src public
+# Başka değiştirdiğin dosyalar varsa onları da git add ile ekle.
+git commit -m "Yaptığın değişikliğin kısa açıklaması"
+git push origin master
 ```
+
+## Elle yayınlama
+
+`.env.local` doluyken proje klasöründe:
+
+```powershell
+npm run deploy
+```
+
+Bu komut TypeScript kontrolü ve Vite derlemesinden sonra `dist` klasörünü GitHub Pages'in `gh-pages` dalına gönderir. Kaynak kod için ayrıca yukarıdaki `git push origin master` komutunu çalıştır. Yayının `molvess.me` adresinde görünmesi önbellek nedeniyle birkaç dakika sürebilir.
+
+Supabase tablo ve yetki yapısı: [docs/supabase-migration.md](docs/supabase-migration.md).

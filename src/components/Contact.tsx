@@ -29,8 +29,7 @@ export default function Contact() {
               <span className="text-gradient-mixed">Konuşalım.</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-text-secondary">
-              Video düzenleme, yazılım geliştirme ya da iş birliği için benimle
-              iletişime geçebilirsin.
+              İster bir proje, ister bir işbirliği, ister sadece merak ettiğin bir şey olsun, her türlü iletişime açığım.
             </p>
 
             {/* CTA Button */}

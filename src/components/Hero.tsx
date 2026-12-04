@@ -11,7 +11,7 @@ const codeLines = [
   '};',
 ];
 
-const roles = ['Video Editor', 'Full Stack Developer', 'Content Creator', 'UI/UX Designer'];
+const roles = ['Video Editor', 'Bilgisayar Programcılığı Öğrencisi', 'Siber Güvenlik', 'UI/UX Designer'];
 
 export default function Hero() {
   const [currentRole, setCurrentRole] = useState(0);
@@ -103,32 +103,18 @@ export default function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left Side — Creative / Video Editor */}
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="text-center lg:text-left"
-          >
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-neon-purple/20 bg-neon-purple/10 px-4 py-1.5 lg:mx-0"
+              initial={false}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              className="text-center lg:text-left"
             >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-neon-purple" />
-              <span className="text-xs font-medium tracking-wider text-neon-purple uppercase">
-                Açık iş birliğine
-              </span>
-            </motion.div>
 
             <h1 className="font-heading text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
               <span className="text-white">Ben </span>
+              <br />
               <span className="inline-block text-gradient-purple">Molvess</span>
               <br />
-              <span className="text-text-secondary text-2xl font-light sm:text-3xl lg:text-4xl">
-                aka{' '}
-                <span className="text-gradient-mixed font-bold">Molvess</span>
-              </span>
             </h1>
 
             <div className="mt-6 h-14 sm:h-10">
@@ -138,11 +124,6 @@ export default function Hero() {
                 <span className="animate-terminal-blink text-neon-purple">|</span>
               </span>
             </div>
-
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-text-secondary sm:text-lg lg:mx-0 mx-auto">
-              Ritim, kurgu ve kod. Video düzenlemenin sanatını, yazılım
-              geliştirmenin mühendisliğiyle birleştiriyorum.
-            </p>
 
             <div className="relative mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
               <motion.button
@@ -195,7 +176,7 @@ export default function Hero() {
                     <span className="text-text-muted">@</span>
                     <span className="text-neon-purple">dev</span>
                     <span className="text-text-muted"> ~ $ </span>
-                    <span className="text-white">cat about.ts</span>
+                    <span className="text-white"> <i>cat about.txt</i></span>
                   </div>
 
                   {codeLines.slice(0, typedLines).map((line, i) => (
@@ -218,7 +199,7 @@ export default function Hero() {
                           <span className="text-text-muted">  </span>
                           <span className="text-neon-blue">name</span>
                           <span className="text-white">: </span>
-                          <span className="text-green-400">"Molvess"</span>
+                          <span className="text-green-400">"Barış"</span>
                           <span className="text-white">,</span>
                         </span>
                       )}
@@ -234,20 +215,20 @@ export default function Hero() {
                       {line.includes('stack:') && (
                         <span>
                           <span className="text-text-muted">  </span>
-                          <span className="text-neon-blue">stack</span>
+                          <span className="text-neon-blue">skills</span>
                           <span className="text-white">: [</span>
-                          <span className="text-green-400">"React"</span>
+                          <span className="text-green-400">"Python"</span>
                           <span className="text-white">, </span>
-                          <span className="text-green-400">"TypeScript"</span>
+                          <span className="text-green-400">"Siber Güvenlik"</span>
                           <span className="text-white">,</span>
                         </span>
                       )}
                       {line.includes('Node') && (
                         <span>
                           <span className="text-text-muted">         </span>
-                          <span className="text-green-400">"Node.js"</span>
+                          <span className="text-green-400">"Video editör"</span>
                           <span className="text-white">, </span>
-                          <span className="text-green-400">"Python"</span>
+                          <span className="text-green-400">"UX Designer"</span>
                           <span className="text-white">],</span>
                         </span>
                       )}
@@ -256,7 +237,7 @@ export default function Hero() {
                           <span className="text-text-muted">  </span>
                           <span className="text-neon-blue">passion</span>
                           <span className="text-white">: </span>
-                          <span className="text-green-400">"Building things"</span>
+                          <span className="text-green-400">"Hep en iyiye daha doğru şekilde"</span>
                           <span className="text-white">,</span>
                         </span>
                       )}
@@ -280,6 +261,9 @@ export default function Hero() {
                       <span className="animate-terminal-blink text-white">▋</span>
                     </motion.div>
                   )}
+
+
+
                 </div>
               </div>
 
@@ -288,7 +272,7 @@ export default function Hero() {
                 {[
                   { label: 'Proje', value: '20+' },
                   { label: 'Video', value: '50+' },
-                  { label: 'Deneyim', value: '3+ Yıl' },
+                  { label: 'Deneyim', value: '4+ Yıl' },
                 ].map((stat, i) => (
                   <motion.div
                     key={stat.label}
